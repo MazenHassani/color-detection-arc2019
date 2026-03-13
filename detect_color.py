@@ -1,5 +1,33 @@
-# USAGE
-# python detect_color.py --image example_shapes.png
+"""
+detect_color.py — Color and Shape Detection using OpenCV
+=========================================================
+
+Detects colored shapes in an input image by:
+  1. Resizing and blurring the image for smoother contour detection
+  2. Converting to grayscale for thresholding and contour extraction
+  3. Converting to L*a*b* color space for perceptually accurate color classification
+  4. Finding external contours and passing each to ShapeDetector and ColorLabeler
+  5. Drawing contour outlines and labeling each shape with its color + shape name
+
+Usage:
+    python detect_color.py --image example_shapes.png
+
+Arguments:
+    -i / --image    Path to the input image file (required)
+
+Output:
+    Two OpenCV windows are displayed:
+      - "Thresh"  — binary threshold mask used for contour detection
+      - "Image"   — original image annotated with color and shape labels
+    Press any key to advance through each detected shape.
+
+Dependencies:
+    See requirements.txt. Install with:
+        pip install -r requirements.txt
+
+Example:
+    python detect_color.py --image example_shapes.png
+"""
 
 # import the necessary packages
 from pyimagesearch.shapedetector import ShapeDetector
